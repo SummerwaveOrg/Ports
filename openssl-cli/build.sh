@@ -10,14 +10,14 @@
 # 同一台 Mac 上 `which -a openssl` 能列出四份（我们自己的包、Homebrew、MacPorts、
 # 系统 LibreSSL），而轻量 Linux 容器里可能一份都没有。内置一份静态的就谁都不欠。
 #
-# 与 build/ports/openssl/build.sh 的区别：那个打的是 SeaLane 的**整树**包
+# 与 openssl/build.sh 的区别：那个打的是 SeaLane 的**整树**包
 # （bin/ lib/ include/ ssl/，动态库给 git/curl/python 链），本脚本只要一个可执行
 # 文件，静态链接、strip 过，装进 libexec 后不依赖任何自建库。
 #
-# 用法：bash build/ports/openssl-cli/build.sh [macos-arm64|macos-amd64|linux-amd64|linux-arm64|all]
+# 用法：bash openssl-cli/build.sh [macos-arm64|macos-amd64|linux-amd64|linux-arm64|all]
 #
 # 一台 macOS 就能打出四个平台：macOS 目标用 clang -arch，Linux 目标用 zig cc
-# 交叉到 musl（与 build/ports/curl/build.sh 同一套手法，见那边的注释）。
+# 交叉到 musl（与 curl/build.sh 同一套手法，见那边的注释）。
 
 set -eE
 set -u

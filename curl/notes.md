@@ -22,7 +22,7 @@
 
 ## 产物
 
-`build/ports/out/curl@8.23.0.<os>-<arch>`，上传到 `SummerwaveOrg/Runtime` 的
+`out/curl@8.23.0.<os>-<arch>`，上传到 `SummerwaveOrg/Runtime` 的
 `curl-8.23.0` release，安装器通过 `SUMMERWAVE_RUNTIME_DOMAIN` 下载到
 `<prefix>/sbin/curl`。四个平台都已构建：`macos-arm64`、`macos-amd64`、
 `linux-amd64`、`linux-arm64`。

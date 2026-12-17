@@ -260,8 +260,8 @@ echo
 if [[ "$PROBLEMS" -gt 0 ]]; then
     printf '%b\n' "${RED_BOLD}🌊 $PROBLEMS problem(s): do not upload this artifact${RESET}"
     printf '%b\n' "${YELLOW}🌊 If a reference is absolute, relocate at build time:${RESET}"
-    printf '%b\n' "${YELLOW}🌊   python3 <MacWave>/scripts/relocate_rpath.py <stage-dir>${RESET}"
-    printf '%b\n' "${YELLOW}🌊 then re-sign before packing. See MacWave docs/RELOCATION.md.${RESET}"
+    printf '%b\n' "${YELLOW}🌊   python3 <Summerwave>/scripts/relocate_rpath.py <stage-dir>${RESET}"
+    printf '%b\n' "${YELLOW}🌊 then re-sign before packing. See Summerwave docs.${RESET}"
     exit 1
 fi
 

@@ -5,7 +5,7 @@
 # 产物：curl@8.23.0.<os>-<arch>（裸可执行文件，装在 <prefix>/sbin/curl）
 # 发布：上传到 SummerwaveOrg/Runtime 的 curl-8.23.0 release。
 #
-# 用法：bash build/ports/curl/build.sh [macos-arm64|macos-amd64|linux-amd64|linux-arm64]
+# 用法：bash curl/build.sh [macos-arm64|macos-amd64|linux-amd64|linux-arm64]
 #
 # macOS 目标用 clang 交叉编译（-arch），Linux 目标用 zig cc 交叉编译到 musl，
 # 所以一台 macOS 机器可以打出全部四个平台。产物是静态链接的，Linux 侧不依赖

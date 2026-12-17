@@ -50,9 +50,8 @@ MW_CHECK="$MW_SCRIPTS_DIR/selfbuilt_check.sh"
 # 用 MACWAVE_CLIENT_REPO 覆盖（例如 CI 里 checkout 到别处）。
 MW_CLIENT_REPO="${MACWAVE_CLIENT_REPO:-}"
 if [[ -z "$MW_CLIENT_REPO" ]]; then
-    # scripts/ → Ports/ → MacWaveOrg/ → Projects/，所以是三级
-    for candidate in "$MW_SCRIPTS_DIR/../../../SummerwaveOrg/Summerwave" \
-                     "$MW_SCRIPTS_DIR/../../../MacWaveOrg/MacWave" \
+    for candidate in "$MW_SCRIPTS_DIR/../../Summerwave" \
+                     "$MW_SCRIPTS_DIR/../../../SummerwaveOrg/Summerwave" \
                      "$HOME/Projects/SummerwaveOrg/Summerwave"; do
         if [[ -f "$candidate/scripts/relocate_rpath.py" ]]; then
             MW_CLIENT_REPO="$(cd "$candidate" && pwd)"

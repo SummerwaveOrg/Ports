@@ -18,14 +18,25 @@
 #
 # 本来就干净（只链系统库）就直接返回，不做无谓改写 —— 这一步是闸门，不是固定动作。
 #
-# 判定与改写的实现只有一份：MacWave 仓库的 scripts/relocate_rpath.py。
+# 判定与改写的实现只有一份：Summerwave 仓库的 scripts/relocate_rpath.py。
 # 换位置用 MACWAVE_RELOCATE 指过去。
 
 set -u
 set -o pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-RELOCATE="${MACWAVE_RELOCATE:-$(cd "$HERE/../../MacWave" 2>/dev/null && pwd || true)/scripts/relocate_rpath.py}"
+CLIENT_REPO="${MACWAVE_CLIENT_REPO:-}"
+if [[ -z "$CLIENT_REPO" ]]; then
+    for candidate in "$HERE/../../Summerwave" \
+                     "$HERE/../../../SummerwaveOrg/Summerwave" \
+                     "$HOME/Projects/SummerwaveOrg/Summerwave"; do
+        if [[ -f "$candidate/scripts/relocate_rpath.py" ]]; then
+            CLIENT_REPO="$(cd "$candidate" && pwd)"
+            break
+        fi
+    done
+fi
+RELOCATE="${MACWAVE_RELOCATE:-${CLIENT_REPO:-/nonexistent}/scripts/relocate_rpath.py}"
 
 GREEN='\033[32m'
 RED_BOLD='\033[1;31m'

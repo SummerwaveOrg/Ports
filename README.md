@@ -1,14 +1,14 @@
-# build/ports —— 源码自建的配方与工具
+# Ports —— Summerwave 的源码自建配方与工具
 
 上游不发 macOS 二进制、或者上游产物带着别人家前缀（conda-forge 的
 `_h_env_placehold_…`）时，我们自己从源码编。这一层只管两件事：**怎么编**（`build.sh`
 + `notes.md` + `.patch`）和**怎么批量编**（`scripts/`）。
 
-## 为什么它在主仓里（2026-11-27 从 `MacWaveOrg/Ports` 并进来）
+## 仓库历史
 
-它原先是一个独立仓库。并进来的理由：它**只产出软件包**，本体量是几百 KB 的文本，
-跟 `scripts/` 属于同一类东西（「我们是怎么造出这些字节的」），没必要单独一个仓、
-单独一次归档。
+它最早是 `MacWaveOrg/Ports`，2026-11-27 并入 `Summerwave/build/ports/`，
+2026-12-17 拆分到独立仓库 `SummerwaveOrg/Ports`。旧的 `MacWaveOrg/Ports` 已归档，
+历史 Release 资产仍可下载。
 
 ## 这里**不放产物**
 
@@ -121,8 +121,8 @@ bash scripts/selfbuilt_check.sh out/x.tar.bz2 --arch arm64 --max-minos 15.0
 `relocated` 变 `loader_path`）。所以编完不是结束，还要：
 
 1. 上传到 Bottle/Deps 的 Release（tag = 包名，文件名 = 上面的产物名）；
-2. 用 `Summerwave/scripts/apply_rebuilt_records.py` 把 `file` / `sha256` /
-   `relocated` / `install` 写回 `infosource` 的记录；
+2. 用 `../Summerwave/scripts/apply_rebuilt_records.py` 把 `file` / `sha256` /
+   `relocated` / `install` 写回 SeaLane 的记录；
 3. 依赖引用若有版本抬升（例如 `zlib@1.2.13` → `zlib@1.3.1`），把所有下游记录的
    `deps` 一起改；
 4. 重新生成镜像的 `versions` 列表。
@@ -151,5 +151,5 @@ bash scripts/selfbuilt_check.sh out/x.tar.bz2 --arch arm64 --max-minos 15.0
 
 ## 许可
 
-本仓（脚本与补丁）采用 **Apache License 2.0**，见 [LICENSE](../../LICENSE) 与
-[NOTICE](../../NOTICE)。它编译出来的软件沿用各自上游的许可，不在 Apache-2.0 覆盖范围内。
+本仓（脚本与补丁）采用 **Apache License 2.0**，见 [LICENSE](LICENSE) 与
+[NOTICE](NOTICE)。它编译出来的软件沿用各自上游的许可，不在 Apache-2.0 覆盖范围内。

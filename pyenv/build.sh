@@ -23,8 +23,8 @@
 # 不针对 python3 写分支。
 #
 # 用法：
-#   bash build/ports/pyenv/build.sh [arm64|amd64] [macos|linux]
-# 产物默认写到 build/ports/out/；同一份字节可复制成四个平台名（脚本无架构差异）。
+#   bash pyenv/build.sh [arm64|amd64] [macos|linux]
+# 产物默认写到 out/；同一份字节可复制成四个平台名（脚本无架构差异）。
 
 set -eE
 set -u
@@ -50,8 +50,16 @@ die() { printf '%b\n' "${RED_BOLD}🌊 Error: $*${RESET}" >&2; exit 1; }
 FETCH="$HERE/../scripts/fetch.sh"
 [ -f "$FETCH" ] || die "fetch.sh not found: $FETCH"
 
-CLIENT_REPO="${MACWAVE_CLIENT_REPO:-$HERE/../../../SummerwaveOrg/Summerwave}"
-[ -d "$CLIENT_REPO/config" ] || CLIENT_REPO="$(cd "$HERE/../../.." && pwd)"
+CLIENT_REPO="${MACWAVE_CLIENT_REPO:-}"
+if [[ -z "$CLIENT_REPO" ]]; then
+    for candidate in "$HERE/../../Summerwave" "$HOME/Projects/SummerwaveOrg/Summerwave"; do
+        if [[ -f "$candidate/config/platforminfo.py" ]]; then
+            CLIENT_REPO="$candidate"
+            break
+        fi
+    done
+fi
+[ -f "$CLIENT_REPO/config/platforminfo.py" ] || die "Summerwave client repo not found (set MACWAVE_CLIENT_REPO)"
 TAG="$(python3 - "$CLIENT_REPO" "$ARCH" "$OS_NAME" <<'PY'
 import sys
 repo, arch, os_name = sys.argv[1:4]
