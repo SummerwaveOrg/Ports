@@ -1,40 +1,39 @@
-> **⚠ 本仓库已归档（read-only）。**
-> **This repository is archived (read-only).**
->
-> 1.0 起由 **Summerwave** 承接：<https://github.com/SummerwaveOrg/Summerwave>
->
-> **已并入主仓 / Merged into <https://github.com/SummerwaveOrg/Summerwave> 的 `build/ports/`**
-> recipe（`build.sh` + `notes.md` + `.patch`）与 7 个构建脚本搬到了那里，继续演进；
-> 1.0 起自建产物统一发布到 <https://github.com/SummerwaveOrg/Bottle>。
->
-> 本仓的 Release 保留不动：索引记录里自建包的 `url:` 仍指向这里（1.0 不读它，但那是
-> 上游线索），审计与回滚也可能要拿。
->
-> 归档不影响历史内容：代码、raw 文件、Release 资产与 Pages 站点仍可访问。
-> Archiving keeps everything readable: code, raw files, release assets and the Pages site.
+# build/ports —— 源码自建的配方与工具
 
+上游不发 macOS 二进制、或者上游产物带着别人家前缀（conda-forge 的
+`_h_env_placehold_…`）时，我们自己从源码编。这一层只管两件事：**怎么编**（`build.sh`
++ `notes.md` + `.patch`）和**怎么批量编**（`scripts/`）。
 
-# MacWaveOrg/Ports
+## 为什么它在主仓里（2026-11-27 从 `MacWaveOrg/Ports` 并进来）
 
-Summerwave 的**自建产物**：上游不发 macOS 二进制、或者上游产物带着别人家前缀
-（conda-forge 的 `_h_env_placehold_…`）时，我们自己从源码编，并把「怎么编的」
-一起留在仓库里。
+它原先是一个独立仓库。并进来的理由：它**只产出软件包**，本体量是几百 KB 的文本，
+跟 `scripts/` 属于同一类东西（「我们是怎么造出这些字节的」），没必要单独一个仓、
+单独一次归档。
 
-本仓库只负责**溯源 + 构建**。产物最终放在 `MacWaveOrg/Bottle`（包）和
-`MacWaveOrg/Deps`（依赖）的 Release 里，由镜像同步，客户端只认那两个仓库。
+## 这里**不放产物**
+
+产物走 `SummerwaveOrg/Bottle`（包与依赖同一个仓），索引记录里的 `file:` / `sha256:`
+描述的就是那边的最终载荷。以前这个仓库还存了一份「重打包之前的中间产物」，0.1.0 取消：
+
+* 那份东西不可复现，存着也证明不了什么；能追溯的是 recipe + 固定的上游版本；
+* 客户端永远不下载它 —— 索引的 `url:` 字段在 0.1.0 **不参与安装**（`--install-from-source`
+  已彻底删除）；
+* 存两份 188 MB，唯一的效果是让仓库变重。
+
+历史产物仍在 `MacWaveOrg/Ports` 的 Release 里（该仓已归档，资产照常可下）。
 
 ## 两种端口，别混
 
-| | **整树端口（1.0 起）** | **单文件端口（4.x 遗留）** |
+| | **整树端口（0.1.0 起）** | **单文件端口（4.x 遗留）** |
 | --- | --- | --- |
 | 产物名 | `<名>@<版本>.macos-<arch>.tar.bz2` | `<名>-<arch>`、`git-<版本>-<arch>.tar.xz` |
 | 归档根 | 版本目录的内容（`bin/` `lib/` `include/` …） | 一个可执行文件 |
 | stage 布局 | `<stage>/opt/macwave/Shore/<名>/<版本>/` | `<stage>/bin/<名>@<版本>/` |
 | 重定位 | `mw_relocate_stage`（走 `relocate_rpath.py`） | `scripts/relocate_stage.sh` |
 | 索引里的 `file` | `"<名>@<版本>.macos-<arch>.tar.bz2"` | `"<名>-<arch>"` |
-| 现状 | `zlib` `openssl` `ncurses` `pcre2` `zstd` | `aria2c` `bash` `git` `fish` `patch` `tar` `dtc` `hx` `nu` `choma` `checkra1n` `testdisk` `xcodegen` `ast-grep` |
+| 现状 | `zlib` `openssl` `ncurses` `pcre2` `zstd` `swipl` `pyenv` | `aria2c` `bash` `git` `fish` `patch` `tar` `dtc` `hx` `nu` `choma` `checkra1n` `testdisk` `xcodegen` `ast-grep` |
 
-单文件端口是 4.x「`bin/<名>@<版本>/` 里躺一个裸文件」时代的写法，**1.0 的布局不支持**
+单文件端口是 4.x「`bin/<名>@<版本>/` 里躺一个裸文件」时代的写法，**0.1.0 的布局不支持**
 （版本目录是整棵树，`install: "tree"`）。它们要用的上游版本没变，所以没有立刻重写；
 真要重编某个包时，照 `zlib/build.sh` 的样子改造成整树端口，不要在旧脚本上打补丁。
 
@@ -63,7 +62,7 @@ mw_verify_artifact out/x.tar.bz2 arm64               # 上传前的闸门
 构建机不能比目标地板更老（老 SDK 编不出新系统的产物），`mw_build_env` 直接拦。
 
 `mw_prefix <名> <版本>` 给的是**装完之后的绝对路径**（`/opt/macwave/Shore/<名>/<版本>`）。
-1.0 起安装位置写死，所以 `.pc`、`configure` 烘进去的前缀天生就是对的，不需要事后替换 ——
+0.1.0 起安装位置写死，所以 `.pc`、`configure` 烘进去的前缀天生就是对的，不需要事后替换 ——
 这正是「从源码编」相对「改写上游二进制」的核心好处。
 
 ### 二进制里只能有相对路径，文本里写绝对路径
@@ -132,7 +131,7 @@ bash scripts/selfbuilt_check.sh out/x.tar.bz2 --arch arm64 --max-minos 15.0
 
 ## 已收录
 
-### 整树端口（1.0）
+### 整树端口（0.1.0）
 
 | 包 | 上游 | 为什么自建 |
 | --- | --- | --- |
@@ -152,5 +151,5 @@ bash scripts/selfbuilt_check.sh out/x.tar.bz2 --arch arm64 --max-minos 15.0
 
 ## 许可
 
-本仓（脚本与补丁）采用 **Apache License 2.0**，见 [LICENSE](LICENSE) 与
-[NOTICE](NOTICE)。它编译出来的软件沿用各自上游的许可，不在 Apache-2.0 覆盖范围内。
+本仓（脚本与补丁）采用 **Apache License 2.0**，见 [LICENSE](../../LICENSE) 与
+[NOTICE](../../NOTICE)。它编译出来的软件沿用各自上游的许可，不在 Apache-2.0 覆盖范围内。
