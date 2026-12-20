@@ -3,7 +3,7 @@
 # openssl/build.sh —— 从源码编 openssl（整树产物）
 #
 # 上游：https://github.com/openssl/openssl
-# 源码：https://github.com/openssl/openssl/releases/download/openssl-3.0.15/openssl-3.0.15.tar.gz
+# 源码：https://github.com/openssl/openssl/releases/download/openssl-3.0.22/openssl-3.0.22.tar.gz
 # 产物：openssl@3.0.15.macos-<arch>.tar.bz2，归档根 = 版本目录的内容（bin/ lib/ include/ ssl/）
 #
 # 为什么自建：conda-forge 的 openssl 带它自己的前缀（`info/has_prefix` 里那串
@@ -27,8 +27,8 @@ set -eE
 set -u
 set -o pipefail
 
-VERSION="3.0.15"
-SRC_SHA256="23c666d0edf20f14249b3d8f0368acaee9ab585b09e1de82107c66e1f3ec9533"
+VERSION="3.0.22"
+SRC_SHA256="67ebca7e50d17383028045486653492195b83db95f8558709701bb47b5c1ef81"
 SRC_URL="https://github.com/openssl/openssl/releases/download/openssl-${VERSION}/openssl-${VERSION}.tar.gz"
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

@@ -3,7 +3,7 @@
 # libevent/build.sh —— 从源码编 libevent（整树产物，tmux 的上游）
 #
 # 上游：https://github.com/libevent/libevent
-# 源码：https://github.com/libevent/libevent/releases/download/release-2.1.12-stable/libevent-2.1.12-stable.tar.gz
+# 源码：https://github.com/libevent/libevent/releases/download/release-2.1.13-stable/libevent-2.1.12-stable.tar.gz
 # 产物：libevent@2.1.12.macos-<arch>.tar.bz2
 #
 # 为什么是 2.1.12 而不是索引里 amd64 现用的 2.1.13：**上游没有 2.1.13 这个版本**，
@@ -21,8 +21,8 @@ set -eE
 set -u
 set -o pipefail
 
-VERSION="2.1.12"
-SRC_SHA256="92e6de1be9ec176428fd2367677e61ceffc2ee1cb119035037a27d346b0403bb"
+VERSION="2.1.13"
+SRC_SHA256="f7e9383b8c0baa81b687e5b5eecc01beefaf1b19b64151d95ed61647fe7a315c"
 SRC_URL="https://github.com/libevent/libevent/releases/download/release-${VERSION}-stable/libevent-${VERSION}-stable.tar.gz"
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

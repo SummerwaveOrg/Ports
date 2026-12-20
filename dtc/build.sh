@@ -3,7 +3,7 @@
 # dtc/build.sh —— 可复现地编出 device-tree-compiler（整树产物，两个架构分别编）
 #
 # 上游：https://git.kernel.org/pub/scm/utils/dtc/dtc.git
-# 源码：https://www.kernel.org/pub/software/utils/dtc/dtc-1.7.2.tar.xz
+# 源码：https://www.kernel.org/pub/software/utils/dtc/dtc-1.8.1.tar.xz
 # 产物：dtc-1.7.2-<架构>.tar.xz（整树：bin/ + include/ + lib/）
 #
 # 三个必须注意的地方：
@@ -23,8 +23,8 @@ set -eE
 set -u
 set -o pipefail
 
-VERSION="1.7.2"
-SRC_SHA256="92d8ca769805ae1f176204230438fe52808f4e1c7944053c9eec0e649b237539"
+VERSION="1.8.1"
+SRC_SHA256="23526015a6f1550e0541a53fe7acea1b5a11e3697cdf3a3bdc076abc38f6045d"
 SRC_URL="https://www.kernel.org/pub/software/utils/dtc/dtc-${VERSION}.tar.xz"
 
 OUT="${1:-$PWD/out}"
@@ -98,7 +98,7 @@ build_one() {
     done < <(find "$pkg" -type f)
 
     mkdir -p "$OUT"
-    tar -cJf "$OUT/dtc-${VERSION}-${carm}.tar.xz" -C "$pkg" .
+    tar -cjf "$OUT/dtc@${VERSION}.macos-${arch}.tar.bz2" -C "$pkg" .
 }
 
 build_one arm64 arm64
@@ -106,8 +106,8 @@ build_one amd64 x86_64
 
 say ""
 say "${GREEN}🌊 Artifacts in ${OUT}${RESET}"
-for arch in arm64 x86_64; do
-    file="$OUT/dtc-${VERSION}-${arch}.tar.xz"
+for arch in arm64 amd64; do
+    file="$OUT/dtc@${VERSION}.macos-${arch}.tar.bz2"
     printf '  %-32s %10s B  %s\n' "$(basename "$file")" "$(stat -f%z "$file")" \
         "$(shasum -a 256 "$file" | cut -d' ' -f1)"
 done

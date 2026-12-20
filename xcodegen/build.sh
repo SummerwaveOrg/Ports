@@ -18,7 +18,7 @@ set -eE
 set -u
 set -o pipefail
 
-VERSION="2.48.0"
+VERSION="2.49.1"
 SRC_URL="https://github.com/yonaskolb/XcodeGen.git"
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -69,7 +69,10 @@ build_one() {
     )
 
     mkdir -p "$pkg/bin"
-    cp "$WORK/src/.build/$arch-apple-macosx/release/xcodegen" "$pkg/bin/"
+    local bin
+    bin="$(find "$WORK/src/.build" -type f -name xcodegen -not -path '*.dSYM/*' 2>/dev/null | head -1)"
+    [ -n "$bin" ] || die "xcodegen binary not found under .build"
+    cp "$bin" "$pkg/bin/"
     # 预设必须放在**可执行文件所在目录**：代码依次试
     #   bundlePath + "SettingPresets/<path>.yml"          ← 直连调用时 = bin/
     #   symlink.parent() + "SettingPresets/<path>.yml"    ← 经链接启动时 = bin/
@@ -86,7 +89,8 @@ build_one() {
     codesign --force --sign - "$pkg/bin/xcodegen" >/dev/null 2>&1
 
     mkdir -p "$OUT"
-    tar -cJf "$OUT/xcodegen-${VERSION}-${arch}.tar.xz" -C "$pkg" bin LICENSE
+    local tag="macos-${arch}"; [[ "$arch" == x86_64 ]] && tag="macos-amd64"
+    tar -cjf "$OUT/xcodegen@${VERSION}.${tag}.tar.bz2" -C "$pkg" bin LICENSE
 }
 
 build_one arm64
@@ -94,8 +98,8 @@ build_one x86_64
 
 say ""
 say "${GREEN}🌊 Artifacts${RESET}"
-for arch in arm64 x86_64; do
-    file="$OUT/xcodegen-${VERSION}-${arch}.tar.xz"
+for arch in arm64 amd64; do
+    file="$OUT/xcodegen@${VERSION}.macos-${arch}.tar.bz2"
     printf '  %-40s %10s B  %s\n' "$(basename "$file")" "$(stat -f%z "$file")" \
         "$(shasum -a 256 "$file" | cut -d' ' -f1)"
 done
