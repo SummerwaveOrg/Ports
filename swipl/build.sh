@@ -32,8 +32,8 @@ set -u
 set -o pipefail
 
 NAME="swipl"
-VERSION="11.0.1"
-SRC_SHA256="f976bec4351143b7219bf1ba65a72e9a1183d44cd44813b944723b6df49db92f"
+VERSION="11.0.3"
+SRC_SHA256="de04ad52e80d89a3eae1ad205ec0af7561d9058bad1148bc0e17929add1a2707"
 SRC_URL="https://www.swi-prolog.org/download/stable/src/swipl-${VERSION}.tar.gz"
 
 # 依赖的版本。改版本时索引记录里的 deps 也要一起改。
@@ -165,6 +165,7 @@ CMAKE_ARGS=(
     -DSWIPL_PACKAGES_ODBC=OFF
     -DSWIPL_PACKAGES_PYTHON=OFF
     -DSWIPL_PACKAGES_JAVA=OFF
+    -DCMAKE_DISABLE_FIND_PACKAGE_LibArchive=ON
 )
 
 cmake -S "$SRC" -B "$WORK/build" "${CMAKE_ARGS[@]}"

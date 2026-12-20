@@ -20,10 +20,10 @@ set -eE
 set -u
 set -o pipefail
 
-VERSION="1.21.8"
+VERSION="1.22.0"
 PYZ_URL="https://github.com/pypa/pipx/releases/download/${VERSION}/pipx.pyz"
 # GitHub Release 的 digest 字段（2026-12-18 与本地 shasum -a 256 实测一致）。
-PYZ_SHA256="afaade148c3be3c8c5f031e2ad5421c0172325ec478d03dd8ffa0d6742f0f7fe"
+PYZ_SHA256="3a0c3e812db0ed91f220f5b668e53a7574a75f03291afb95ace48f473d1f15ff"
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OUT="${OUT:-$HERE/../out}"

@@ -4,8 +4,8 @@ set -eE
 set -u
 set -o pipefail
 NAME="autoconf"
-VERSION="2.72"
-SRC_SHA256="afb181a76e1ee72832f6581c0eddf8df032b83e2e0239ef79ebedc4467d92d6e"
+VERSION="2.73"
+SRC_SHA256="259ddfa3bddc799cfb81489cc0f17dfdf1bd6d1505dda53c0f45ff60d6a4f9a7"
 SRC_URL="https://ftp.gnu.org/gnu/autoconf/autoconf-${VERSION}.tar.gz"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OUT="${OUT:-$HERE/../out}"

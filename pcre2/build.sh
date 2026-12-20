@@ -3,7 +3,7 @@
 # pcre2/build.sh —— 从源码编 PCRE2（整树产物）
 #
 # 上游：https://github.com/PCRE2Project/pcre2
-# 源码：https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.42/pcre2-10.42.tar.gz
+# 源码：https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.50/pcre2-10.50.tar.gz
 # 产物：pcre2@10.42.macos-<arch>.tar.bz2
 #
 # 为什么自建：conda-forge 的 pcre2 带 `info/has_prefix`；它是 git / grep / ripgrep-class
@@ -19,8 +19,8 @@ set -eE
 set -u
 set -o pipefail
 
-VERSION="10.42"
-SRC_SHA256="c33b418e3b936ee3153de2c61cc638e7e4fe3156022a5c77d0711bcbb9d64f1f"
+VERSION="10.50"
+SRC_SHA256="6b82c13aec938cc8187e31d067277160ebd2262524c3ecd2dbf392511d623e4d"
 SRC_URL="https://github.com/PCRE2Project/pcre2/releases/download/pcre2-${VERSION}/pcre2-${VERSION}.tar.gz"
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

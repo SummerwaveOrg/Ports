@@ -30,11 +30,11 @@ set -eE
 set -u
 set -o pipefail
 
-VERSION="2.8.15"
+VERSION="2.9.1"
 SRC_URL="https://github.com/pyenv/pyenv/archive/refs/tags/v${VERSION}.tar.gz"
 # 2026-12-04 实测的 GitHub 自动生成源码包；换了 tag 或 GitHub 重打，这里会先炸，
 # 不会静默把另一份字节打进去。
-SRC_SHA256="2bd8d2c6a25780bd7217f212a4a9f51f1e1075b33eec2c9cb3a2513b493da02a"
+SRC_SHA256="fbbca1ec6be54b92b034de24f9446a206e2e3b0f4ce4d5d0f4038a87cffb8e9a"
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OUT="${OUT:-$HERE/../out}"

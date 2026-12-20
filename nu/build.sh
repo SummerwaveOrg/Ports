@@ -14,7 +14,7 @@ set -eE
 set -u
 set -o pipefail
 
-VERSION="0.117.0"
+VERSION="0.118.0"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OUT="${1:-$PWD/out}"
 
@@ -76,16 +76,16 @@ build_one() {
     done < <(find "$tree" -type f)
 
     mkdir -p "$OUT"
-    tar -cJf "$OUT/nu-${VERSION}-${arch}.tar.xz" -C "$tree" .
+    tar -cjf "$OUT/nu@${VERSION}.macos-${arch}.tar.bz2" -C "$tree" .
 }
 
-build_one arm64 "https://github.com/nushell/nushell/releases/download/0.117.0/nu-0.117.0-aarch64-apple-darwin.tar.gz" "1d0e642ef3bff22113a82749a0fa24a0126f4fea0db46a5909e56e94a4b57527"
-build_one amd64 "https://github.com/nushell/nushell/releases/download/0.117.0/nu-0.117.0-x86_64-apple-darwin.tar.gz" "f44a99227d1fd19d7da9b4a60adbe32bf45700dc25f1a3cb08e4979dee0c1b2f"
+build_one arm64 "https://github.com/nushell/nushell/releases/download/0.118.0/nu-0.118.0-aarch64-apple-darwin.tar.gz" "c5068c9eb4f4d78504ac8acf5899655964db42ee6aa443256970bf02e89a046c"
+build_one amd64 "https://github.com/nushell/nushell/releases/download/0.118.0/nu-0.118.0-x86_64-apple-darwin.tar.gz" "452089261daf2f75bdba437c99c90d335ef93030ba3805decc0ebf7109964a05"
 
 say ""
 say "${GREEN}🌊 Artifacts in ${OUT}${RESET}"
 for arch in arm64 amd64; do
-    f="$OUT/nu-${VERSION}-${arch}.tar.xz"
+    f="$OUT/nu@${VERSION}.macos-${arch}.tar.bz2"
     printf '  %-34s %10s B  %s\n' "$(basename "$f")" "$(stat -f%z "$f")" \
         "$(shasum -a 256 "$f" | cut -d' ' -f1)"
 done

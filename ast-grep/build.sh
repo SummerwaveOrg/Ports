@@ -14,7 +14,7 @@ set -eE
 set -u
 set -o pipefail
 
-VERSION="0.51.3"
+VERSION="0.51.4"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OUT="${1:-$PWD/out}"
 
@@ -74,16 +74,16 @@ build_one() {
     done < <(find "$tree" -type f)
 
     mkdir -p "$OUT"
-    tar -cJf "$OUT/ast-grep-${VERSION}-${arch}.tar.xz" -C "$tree" .
+    tar -cjf "$OUT/ast-grep@${VERSION}.macos-${arch}.tar.bz2" -C "$tree" .
 }
 
-build_one arm64 "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-aarch64-apple-darwin.zip" "7954eab1e2803d1485f263377be7f359db6d3915312b5d773cd575eb009330b1"
-build_one amd64 "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-x86_64-apple-darwin.zip" "af04ed50179e51316a0139b8bb39502a3841d6c8e9fd9a4bac40987a8c7c3acd"
+build_one arm64 "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-aarch64-apple-darwin.zip" "84f40ecf1732d4c3adf62a1a5e4b4d02f825f05cf82acdfcd71a85e7100fea2c"
+build_one amd64 "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-x86_64-apple-darwin.zip" "ac58607739258f84bcfa3ca1dac5cfff91f264135a9ade70893f4d2bae826ff3"
 
 say ""
 say "${GREEN}🌊 Artifacts in ${OUT}${RESET}"
 for arch in arm64 amd64; do
-    f="$OUT/ast-grep-${VERSION}-${arch}.tar.xz"
+    f="$OUT/ast-grep@${VERSION}.macos-${arch}.tar.bz2"
     printf '  %-34s %10s B  %s\n' "$(basename "$f")" "$(stat -f%z "$f")" \
         "$(shasum -a 256 "$f" | cut -d' ' -f1)"
 done

@@ -20,8 +20,8 @@ set -eE
 set -u
 set -o pipefail
 
-VERSION="1.5.7"
-SRC_SHA256="eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3"
+VERSION="1.6.0"
+SRC_SHA256="2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8"
 SRC_URL="https://github.com/facebook/zstd/releases/download/v${VERSION}/zstd-${VERSION}.tar.gz"
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -71,9 +71,9 @@ mkdir -p "$TREE"
     # 工具链变量只能从**环境**给，不能当 make 参数给：命令行变量会覆盖 Makefile 里的
     # `$(ZSTD_DYNLIB): LDFLAGS += -shared`，动态库那一行就丢了 -shared，
     # clang 于是拒绝 -install_name/-compatibility_version。mw_build_env 已经 export 了。
-    make -j"$(sysctl -n hw.ncpu)" PREFIX="$PREFIX"
+    make -j"$(sysctl -n hw.ncpu)" PREFIX="$PREFIX" HAVE_ZLIB=0
     # zstd 的 install 目标支持 DESTDIR，路径一律「$DESTDIR$PREFIX/...」
-    make install PREFIX="$PREFIX" DESTDIR="$STAGE_ROOT"
+    make install PREFIX="$PREFIX" DESTDIR="$STAGE_ROOT" HAVE_ZLIB=0
 )
 
 [ -d "$TREE/lib" ] || die "install did not produce $TREE/lib"
