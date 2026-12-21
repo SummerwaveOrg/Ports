@@ -26,3 +26,14 @@
 16fc927ab48428d94726841b3cabb8f7b06c4394e2d6e8ff77d5fd064be8503a  arm64  (min_os 11.0)
 54a64c2a737a8fe2678368269e2e8a5f666c9eb02aad4a6122819a7bf74e568a  amd64  (min_os 11.0)
 ```
+
+## 功能取舍
+
+
+| 开关 | 关掉的功能 | 说明 |
+| --- | --- | --- |
+| `--without-ewf` | 读取 EWF (Expert Witness Format) 镜像 | `libewf` 不在 SeaLane，需先加端口；EWF 属小众取证格式 |
+| `--without-ntfs3g` | 通过 ntfs-3g 挂载/修复 NTFS | macOS 上挂载 NTFS 意义不大，且要额外库 |
+| `--without-ntfs` | 内置 NTFS 支持 | 同上 |
+
+核心恢复能力（testdisk 分区修复、photorec 文件恢复、fidentify）完整可用。
