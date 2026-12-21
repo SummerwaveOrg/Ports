@@ -32,3 +32,19 @@
 产物没链 ngtcp2/nghttp3，`--http-version` 只提供 `auto` / `1.0` / `1.1` /
 `2` / `2-prior`；`3` 不在可选项里，避免收下参数再报一句 curl 的
 "option --http3 ... does not support"。
+
+## 功能取舍（完整清单）
+
+
+| 开关 | 关掉的功能 | 为什么关 |
+| --- | --- | --- |
+| `--without-zlib --without-brotli --without-zstd` | Content-Encoding 解压（gzip/br/zstd） | 运行时下载器只走 GitHub HTTPS 原始内容，不需要解压 |
+| `--without-libidn2` | IDN 国际化域名 | 我们的域名是 ASCII |
+| `--without-libpsl` | Public Suffix List 检查（cookie 域限制） | curl 只做下载，不用 cookie 罐 |
+| `--without-librtmp` | RTMP 协议 | 用不到 |
+| `--without-libxml2 --without-jemalloc --without-c-ares` | Metalink / jemalloc / 异步 DNS | 用不到；DNS 走系统解析 |
+| `--disable-ftp` `--disable-ldap` `--disable-ldaps` `--disable-file` `--disable-tftp` `--disable-telnet` `--disable-dict` `--disable-gopher` `--disable-imap` `--disable-pop3` `--disable-smtp` `--disable-mqtt` `--disable-rtsp` `--disable-smb` | 非 HTTP 协议（FTP/LDAP/FILE/TFTP/Telnet/DICT/Gopher/IMAP/POP3/SMTP/MQTT/RTSP/SMB） | 下载器只需要 HTTP/HTTPS；也减少攻击面 |
+| `--disable-app` `--disable-examples` `--disable-python-bindings`（nghttp2 子构建） | nghttp2 自己的程序、示例与 Python 绑定 | 只需要静态库，不随包分发 |
+| 未链 ngtcp2/nghttp3 | HTTP/3 | 体积大、收益低；`--http-version` 只到 `2` |
+
+保留：HTTPS（静态 OpenSSL）、HTTP/2（静态 nghttp2）、重定向、断点续传、代理等。

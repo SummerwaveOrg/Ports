@@ -149,6 +149,32 @@ bash scripts/selfbuilt_check.sh out/x.tar.bz2 --arch arm64 --max-minos 15.0
 这些包的上游长期不发 macOS 二进制（或发的架构不对），所以自建；`notes.md` 里有
 实测的 `otool -L`、`minos`、产物大小与 sha256。
 
+## 功能取舍登记
+
+有些包为了少链一个动态库，刻意关掉了上游的某些功能（`aria2c` 是先例）。
+**每一处 `--disable-*` / `--without-*` / `NO_*` 都要在对应 `notes.md` 里说明
+「关了什么、为什么、代价是什么」**，由 `scripts/check_feature_notes.sh` 检查。
+`git` 在 2026-12-21 恢复了 PCRE2（`deps: pcre2@10.50`），其余仍按表保持：
+
+| 包 | 关闭的特性 | 原因 | 恢复条件 |
+| --- | --- | --- | --- |
+| `aria2c` | SFTP（libssh2）、Metalink（libxml2/expat）、c-ares、SQLite 会话、nettle、gettext | 少依赖；libxml2 双架构版本不齐 | 有用户要 SFTP 时用 `libssh2@1.11.1` 重编 |
+| `git` | gettext、TclTk、OpenSSL、Python、Rust | 非核心 / 少依赖 | 需要 gitk 时接 `tk@8.6.13` |
+| `testdisk` | EWF、ntfs3g、ntfs | `libewf` / `ntfs-3g` 不在 SeaLane | 先新增 `libewf` 端口 |
+| `swipl` | XPCE、BDB、ODBC、Python、Java、libarchive | 需要 X11 / 额外运行时或库 | 暂不需要 |
+| `gettext` | Java、C#、Emacs、OpenMP | 构建环境没有 JDK/Mono，非运行时需要 | 暂不需要 |
+| `zstd` | zlib 互操作（`HAVE_ZLIB=0`） | 避免底层库反向依赖 zlib | 暂不需要 |
+| `libevent` | `bufferevent_openssl` | 当前消费者 tmux 不用 | 有 TLS 消费者时开 |
+| `openssl` | zlib 压缩 | 自包含更稳 | 暂不需要 |
+| `ncurses` | 窄字符版、Ada、manpages、tests | 只编宽字符版，减体积 | 暂不需要 |
+| `gmakeinfo` | Perl XS、gettext | XS 只是加速；不需要本地化 | 暂不需要 |
+| `bash` `tar` `patch` `m4` | gettext（`--disable-nls`） | 仅本地化消息 | 暂不需要 |
+| 运行时 `curl` | 非 HTTP 协议、zlib/brotli/zstd/PSL/IDN、HTTP/3 | 只做内部 HTTPS 下载器 | 需要其他协议时另编 |
+
+另外，部分老配方（如 `git`）仍直接链 Apple 自带的 `libz` / `libiconv` /
+`libcurl` / `libexpat`，属于 `Summerwave/docs/SYSTEM-LIB-POLICY.md` 的遗留债；
+迁移时按 libcurl / libexpat / libiconv / zlib 的顺序改，暂不启用严格门禁。
+
 ## 许可
 
 本仓（脚本与补丁）采用 **Apache License 2.0**，见 [LICENSE](LICENSE) 与

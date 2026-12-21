@@ -145,3 +145,37 @@ git 自己算 exec path，算不出来才用它。删不掉也不必删（源码
   两个写法都要比。
 - 它第一版就因为这个原因通过了 —— 断言打印「通过」不代表它真的在查东西。
 
+
+## 功能取舍（2026-12-21：恢复 PCRE2）
+
+
+`USE_LIBPCRE2=YesPlease` 并链接 SeaLane 的 `pcre2@10.50`（`deps: pcre2@10.50`），
+恢复 `git grep -P` / `git log -G` 的正则能力。pcre2 的 `libpcre2-8.0.dylib`
+在构建时摆进 `opt/macwave/Shore/pcre2/10.50/lib`，经 `relocate_rpath.py` 改写成
+`@loader_path/../../../pcre2/10.50/lib/libpcre2-8.0.dylib`。
+
+仍然关闭、属于刻意取舍的开关：
+
+| 开关 | 关掉的功能 | 为什么仍然关 |
+| --- | --- | --- |
+| `NO_GETTEXT=YesPlease` | 本地化消息 | 只是界面语言，不值得引 gettext 依赖 |
+| `NO_TCLTK=YesPlease` | gitk / git-gui | GUI 需求少；tk@8.6.13 在 SeaLane 但还没验证无 X11 的 Tcl/Tk 组合 |
+| `NO_OPENSSL=YesPlease` | git 自带的 OpenSSL | HTTPS 由 libcurl 负责，不需要两份 TLS |
+| `NO_APPLE_COMMON_CRYPTO=YesPlease` | CommonCrypto 摘要后端 | 保持与系统加密实现解耦 |
+| `NO_PYTHON=YesPlease` | git-p4 / contrib Python 脚本 | 不是核心功能 |
+| `NO_RUST=YesPlease` | Rust 实现的 contrib 工具 | 不是核心功能 |
+| `NO_DARWIN_PORTS=YesPlease` `NO_HOMEBREW=YesPlease` | 自动探测 MacPorts / Homebrew 头文件与库 | 防止构建机上的 /opt/homebrew、/opt/local 混进产物 |
+
+遗留债（与 `docs/SYSTEM-LIB-POLICY.md` 不一致，尚未迁移，暂不开严格门禁）：
+产物目前还直接链 Apple 自带第三方库 `libz.1.dylib`、`libiconv.2.dylib`、
+`libcurl.4.dylib`、`libexpat.1.dylib`；对应的 SeaLane `deps`（zlib / libiconv /
+libcurl / libexpat）都已存在，后续迁移时按「先 libcurl、libexpat、libiconv，zlib 最后」的顺序改。
+
+## 2026-12-21 重建（恢复 PCRE2）
+
+`git@2.56.1.macos-arm64.tar.bz2` / `macos-amd64.tar.bz2` 重新上传到
+`SummerwaveOrg/Bottle` 的 git Release，索引记录的 `sha256` 已回填并加
+`deps: pcre2@10.50`、`relocated: "loader_path"`。编译日志见 `git/build.sh`，
+新产物里 `bin/git` 与 `libexec/git-core/*` 是硬链接，两条 `LC_RPATH`
+（`../../../pcre2/10.50/lib` 与 `../../../../pcre2/10.50/lib`）写在同一份内容里，
+`git grep -P` 与 `git commit`（自动维护）都实测通过。

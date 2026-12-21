@@ -28,3 +28,12 @@ bd2a03d64d4459a9d9d44dc6f8e9a9e9a04027ba8e421c9b92bf054ce8c4aaca  arm64  (min_os
 ```
 
 libfdt 的裸 soname `libfdt.dylib.1` 指向 `lib/` 软链，先 `install_name_tool` 改成真文件绝对路径，再重定位成 `@loader_path/../lib/libfdt.dylib.1.7.2`。LDFLAGS 加了 `-headerpad_max_install_names`。
+
+## 功能取舍
+
+
+| 开关 | 关掉的功能 | 为什么关 |
+| --- | --- | --- |
+| `NO_PYTHON=1` | Python 绑定 | 核心 dtc 不需要 Python |
+| `NO_VALGRIND=1` | Valgrind 注解 | 仅调试用途 |
+| `-DNO_YAML` / `PKG_CONFIG=/usr/bin/false` | YAML 配置解析 | 避免构建机装了 libyaml 时被误探测后链接失败（见上节） |
