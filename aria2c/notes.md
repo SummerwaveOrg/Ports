@@ -82,3 +82,43 @@ $ bash scripts/selfbuilt_check.sh /tmp/aria2-out/aria2c-arm64 \
 7f268fb97212624788f1da2a3a7efe7522264834e747b0da323a370628376e9f  arm64  (min_os 15.0)
 883f85bb4d4cda5f451a433532624914f4c10cd5e70a54e9c16f867075872f01  amd64  (min_os 15.0)
 ```
+
+## 2026-12-24 功能完整重建（动态链接 SeaLane deps）
+
+上面那张「砍到只剩系统库」的取舍把 Metalink / SFTP / 异步 DNS / SQLite cookie
+都关了。这次全部补回，产物改为动态链接 SeaLane 的 `kind: deps` 库（版本/sha256
+锁在 `build.sh` 的 `DEPS` 里，必须与 SeaLane 记录一致）。
+
+`otool -L`（arm64 与 amd64 同形）：
+
+```
+@loader_path/../../libzlib/1.3.2/lib/libz.1.dylib
+@loader_path/../../libexpat/2.11.0/lib/libexpat.1.dylib
+@loader_path/../../libsqlite/3.55.0/lib/libsqlite3.dylib
+@loader_path/../../libssh2/1.11.1/lib/libssh2.1.dylib
+@loader_path/../../c-ares/1.34.9/lib/libcares.2.dylib
+/System/Library/Frameworks/Security.framework/...
+/System/Library/Frameworks/CoreFoundation.framework/...
+/usr/lib/libc++.1.dylib
+/usr/lib/libSystem.B.dylib
+```
+
+`aria2c --dry-run --log=-` 的启动行：
+
+```
+zlib/1.3.2 expat/2.11.0 sqlite3/3.55.0 AppleTLS c-ares/1.34.9 libssh2/1.11.1
+```
+
+实测：`--metalink-file` 能解析并入队；`sftp://` 真的去建连（被拒而不是
+「not supported yet」）；`--load-cookies` 能读 SQLite 数据库；`--async-dns` 选项回来了。
+TLS 仍是 AppleTLS，摘要仍是 CommonCrypto。
+
+`min_os`：arm64 `15.0`、amd64 `12.0`（build-env 地板；旧版 amd64 因没传
+`-mmacosx-version-min` 是 15.0）。
+
+产物（Bottle 资产，2026-12-24 覆盖上传）：
+
+```
+c7c231f34e3b642990b5122dc5b945a6f707018952e62c42f0ab9c3ad4d59f55  aria2c@1.37.0.macos-arm64.tar.bz2  (1007172 B)
+2484bc8bd6ff567b7075dcccdfff447f5f2e98750ee49ac577a7cb75aadcd477  aria2c@1.37.0.macos-amd64.tar.bz2  (1117324 B)
+```
