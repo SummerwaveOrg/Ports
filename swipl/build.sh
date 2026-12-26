@@ -32,8 +32,8 @@ set -u
 set -o pipefail
 
 NAME="swipl"
-VERSION="11.0.3"
-SRC_SHA256="de04ad52e80d89a3eae1ad205ec0af7561d9058bad1148bc0e17929add1a2707"
+VERSION="11.0.4"
+SRC_SHA256="d25db049f58846c5c3faed19501c0c004d13c568ac5b6e1798357efac6690bb6"
 SRC_URL="https://www.swi-prolog.org/download/stable/src/swipl-${VERSION}.tar.gz"
 
 # 依赖的版本。改版本时索引记录里的 deps 也要一起改。

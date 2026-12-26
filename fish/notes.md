@@ -48,3 +48,16 @@ f0d9451c94bf3afcd2f49bf177c949ddb87bf72f394245cd3b2c0d9f2a553d45  arm64  (min_os
 ```
 
 `--check` 判定已位置无关。amd64 不再打包 `fish_indent`/`fish_key_reader`：上游 .app 里这两个只有 arm64。
+
+## 2026-12-27 更新到 4.10.0
+
+上游 `fish-4.10.0.app.zip`（sha256 `4d57140838d1f05701c67bce1282c8dde1fc7d1f6ba5693e9dfe8ac14229ceb1`）。
+`bash fish/build.sh` 产出：
+
+| 架构 | Ports 归档 | Bottle 归档 | sha256（Bottle） |
+| --- | --- | --- | --- |
+| arm64 | `fish-4.10.0-arm64.tar.xz` (8,093,812 B) | `fish@4.10.0.macos-arm64.tar.bz2` (10,724,659 B) | `b324d2f94bdcb5d7a12a0aae91be3c987e498e0bac0fd3bef4573abf69b88d9b` |
+| amd64 | `fish-4.10.0-amd64.tar.xz` (3,420,408 B) | `fish@4.10.0.macos-amd64.tar.bz2` (4,592,920 B) | `54b319b5446d48cd48567a560adb73e339cb217118693616805e233dbdbd2266` |
+
+`min_os`：arm64 11.0、amd64 10.12（`vtool -show-build`）。重打走 `prepare_bottle.py --allow-apple-third-party`
+（上游仍链 `/usr/lib/libiconv.2.dylib`），`relocated: "loader_path"`。

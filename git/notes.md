@@ -179,3 +179,17 @@ libcurl / libexpat）都已存在，后续迁移时按「先 libcurl、libexpat�
 新产物里 `bin/git` 与 `libexec/git-core/*` 是硬链接，两条 `LC_RPATH`
 （`../../../pcre2/10.50/lib` 与 `../../../../pcre2/10.50/lib`）写在同一份内容里，
 `git grep -P` 与 `git commit`（自动维护）都实测通过。
+
+## 2026-12-27 更新到 2.98.0
+
+源码 `git-2.98.0.tar.xz`（sha256 `e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725`）。
+`bash git/build.sh` 产出（`selfbuilt_check` 对两个架构的 164 个 Mach-O 全绿）：
+
+| 架构 | Bottle 归档 | 大小 | sha256 | min_os |
+| --- | --- | --- | --- | --- |
+| arm64 | `git@2.98.0.macos-arm64.tar.bz2` | 11,567,202 B | `8fa68fc9d71435daff3adb11d53ab1560748f6e087a53611d0bff28d943d1ad7` | 15.0 |
+| amd64 | `git@2.98.0.macos-amd64.tar.bz2` | 12,810,175 B | `a425f160741c06a5940eef5247843075519fd58611d0105b3dbe113d1e616108` | 12.0 |
+
+索引记录：`deps: pcre2@10.50`、`relocated: "loader_path"`、`install: "tree"`。
+沙箱实测（arm64）：`git --version` → 2.98.0，`--exec-path` 指向安装目录下的
+`libexec/git-core`，`git init/add/commit` 与 `git grep -P` 均通过。

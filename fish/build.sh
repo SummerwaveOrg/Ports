@@ -3,10 +3,10 @@
 # fish/build.sh —— 从上游 macOS .app 里取出 fish 并重打包成整树（**不重新编译**）
 #
 # 上游：https://github.com/fish-shell/fish-shell
-# 上游产物：fish-4.9.3.app.zip（sha256 3619fa92…）。上游不发「裸二进制」：
+# 上游产物：fish-4.10.0.app.zip（sha256 4d571408…）。上游不发「裸二进制」：
 #   release 里只有 .pkg（安装器）和 .app（一个 119 KB 的启动器 + base/ 下的真身）。
 #   .app/Contents/Resources/base/usr/local 才是真正的 prefix 树：bin/fish 等 + share/fish。
-# 输出：fish-4.9.3-<架构>.tar.xz，布局 bin/ + share/ + etc/
+# 输出：fish-4.10.0-<架构>.tar.xz，布局 bin/ + share/ + etc/
 #
 # 为什么能重打包：fish 4 按**可执行文件自身位置**解析数据目录（实测把整棵树挪到
 # 任意路径、再经软链启动，`$__fish_data_dir` 仍指向树内的 share/fish，函数与补全
@@ -19,9 +19,9 @@ set -eE
 set -u
 set -o pipefail
 
-VERSION="4.9.3"
+VERSION="4.10.0"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SRC_SHA256="3619fa92d540ed0dff4816594429290550d21b92226e0523457e5f0242c5e9a8"
+SRC_SHA256="4d57140838d1f05701c67bce1282c8dde1fc7d1f6ba5693e9dfe8ac14229ceb1"
 SRC_URL="https://github.com/fish-shell/fish-shell/releases/download/${VERSION}/fish-${VERSION}.app.zip"
 
 OUT="${1:-$PWD/out}"

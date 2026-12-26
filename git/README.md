@@ -4,10 +4,10 @@
 所以 MacWave 的 git 只能自己编。
 
 - 上游：https://github.com/git/git
-- 源码：https://www.kernel.org/pub/software/scm/git/git-2.56.1.tar.xz
-  （sha256 `f0b0bf89264b9bd2e1c640363e7529643989da76281600473c50745cd34a607f`，
+- 源码：https://www.kernel.org/pub/software/scm/git/git-2.98.0.tar.xz
+  （sha256 `e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725`，
   与 kernel.org 的 `sha256sums.asc` 一致）
-- 产物：`git-2.56.1-arm64.tar.xz` / `git-2.56.1-amd64.tar.xz`，
+- 产物：`git-2.98.0-arm64.tar.xz` / `git-2.98.0-amd64.tar.xz`，
   里面是整棵树：`bin/` + `libexec/` + `share/`
 
 ## 这是一个「整树软件包」
@@ -23,11 +23,11 @@ min_os: "12.0"
 装完的布局：
 
 ```
-/opt/macwave/Shore/git/2.56.1/
+/opt/macwave/Shore/git/2.98.0/
 ├── bin/git
 ├── libexec/git-core/…
 └── share/git-core/templates/…
-/opt/macwave/bin/git -> ../Shore/git/2.56.1/bin/git
+/opt/macwave/bin/git -> ../Shore/git/2.98.0/bin/git
 ```
 
 ## 为什么没有 `deps:`
@@ -56,9 +56,9 @@ prefix —— 用户机器上并没有那棵目录。
 `runtime-prefix-symlink.patch` 让它在 Darwin 上先 `realpath()`：
 
 ```
-links/git -> bin/git@2.56.1/bin/git
+links/git -> bin/git@2.98.0/bin/git
 $ links/git --exec-path
-/opt/macwave/Shore/git/2.56.1/libexec/git-core
+/opt/macwave/Shore/git/2.98.0/libexec/git-core
 ```
 
 ## 怎么重建
@@ -75,6 +75,6 @@ bash git/build.sh out
 验证（在 MacWave 仓库里）：
 
 ```bash
-tar -xJf out/git-2.56.1-arm64.tar.xz -C /tmp/g
+tar -xJf out/git-2.98.0-arm64.tar.xz -C /tmp/g
 bash scripts/selfbuilt_check.sh /tmp/g/bin/git --arch arm64 --bin-name git
 ```
